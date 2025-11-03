@@ -1,0 +1,126 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #aba0dd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 40px;
+}
+
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 10px rgba(240, 6, 6, 0.1);
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+form input {
+  padding: 10px;
+  border: 1px solid hsl(170, 87%, 63%);
+  border-radius: 8px;
+  width: 200px;
+  transition: 0.3s;
+}
+
+form input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+form button {
+  background-color: #007bff;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background-color: #0056b3;
+}
+
+table {
+  width: 100%;
+  
+  border-collapse: collapse;
+  text-align: center;
+}
+
+thead {
+  background-color: #007bff;
+  color: rgb(255, 255, 255);
+}
+
+th, td {
+  padding: 12px;
+  border: 2px solid #000000;
+}
+
+/* tbody tr:nth-child(even) {
+  background-color: #0f0f0f;
+} */
+
+tbody tr {
+  background-color: #83d6eb;
+  color: black;
+}
+
+button.delete {
+  background-color: #e6192e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+
+
+select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  color: #000000;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* When the user hovers over the dropdown */
+select:hover {
+  border-color: #007bff;
+  background-color: #eef5ff;
+}
+
+/* When the dropdown is focused (clicked on) */
+select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Option styling (supported by most browsers) */
+select option {
+  background-color: #fff;
+  color: #333;
+}
