@@ -1,40 +1,19 @@
 // db.js
-const sql = require('mssql');
+const { Pool } = require('pg');
 require('dotenv').config();
 
-const config = {
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  server: process.env.DB_SERVER,
-  database: process.env.DB_DATABASE,
-  port: parseInt(process.env.DB_PORT || '1433', 10),
-  pool: {
-    max: 10,
-    min: 0,
-    idleTimeoutMillis: 30000
-  },
-  options: {
-    encrypt: false,              // true for Azure
-    trustServerCertificate: true // for local dev
-  }
-};
+const pool = new Pool({
+  user: process.env.PG_USER,
+  host: process.env.PG_HOST,
+  database: process.env.PG_DATABASE,
+  password: process.env.PG_PASSWORD,
+  port: parseInt(process.env.PG_PORT || '5432', 10),
+  max: 10,
+  idleTimeoutMillis: 30000,
+});
 
-let poolPromise = null;
+pool.connect()
+  .then(() => console.log('✅ Connected to PostgreSQL'))
+  .catch(err => console.error('❌ PostgreSQL connection error:', err.message || err));
 
-async function getPool() {
-  if (poolPromise) return poolPromise;
-  poolPromise = new sql.ConnectionPool(config)
-    .connect()
-    .then(pool => {
-      console.log('✅ Connected to MSSQL');
-      return pool;
-    })
-    .catch(err => {
-      console.error('❌ MSSQL connection error:', err.message || err);
-      poolPromise = null;
-      throw err;
-    });
-  return poolPromise;
-}
-
-module.exports = { sql, getPool };
+module.exports = pool;
